@@ -1,0 +1,16 @@
+<section class="result">
+  <div class="container result-container">
+    <div class="result-image">
+      <img src="/assets/images/result-image-bg.png" alt="Знаки вопросов"/>
+    </div>
+    <div class="big-title result-title">
+      Ура!Ты прошёл тест!<span>Твой результат:</span>
+    </div>
+    <div class="result-scope" id="result-scope">{{ result }}</div>
+    <a class="answers-link" routerLink="/answers" [queryParams]="{id: testId}">
+      <span>Обратно к моему результату теста</span>
+      <img src="/assets/images/icon.svg" alt="arrow">
+    </a>
+  </div>
+
+</section>

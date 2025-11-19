@@ -1,0 +1,88 @@
+<section class="form" [formGroup]="signUpForm">
+  <div class="container form-container">
+    <div class="form-content">
+      <h1 class="form-title common-title">Регистрация</h1>
+      <div class="form-details">
+        <div
+          class="form-group"
+          [ngStyle]="{
+            'border-color':
+              signUpForm.get('name')?.invalid &&
+              (signUpForm.get('name')?.dirty || signUpForm.get('name')?.touched)
+                ? 'red'
+                : ''
+          }"
+        >
+          <input type="text" class="form-input" id="name" required formControlName='name'/>
+          <label for="name" class="form-label">Имя</label>
+        </div>
+        <div
+          class="form-group"
+          [ngStyle]="{
+            'border-color':
+              signUpForm.get('lastName')?.invalid &&
+              (signUpForm.get('lastName')?.dirty ||
+                signUpForm.get('lastName')?.touched)
+                ? 'red'
+                : ''
+          }"
+        >
+          <input type="text" class="form-input" id="last-name" required formControlName='lastName'/>
+          <label for="last-name" class="form-label">Фамилия</label>
+        </div>
+        <div
+          class="form-group"
+          [ngStyle]="{
+            'border-color':
+              signUpForm.get('email')?.invalid &&
+              (signUpForm.get('email')?.dirty ||
+                signUpForm.get('email')?.touched)
+                ? 'red'
+                : ''
+          }"
+        >
+          <input type="text" class="form-input" id="email" required formControlName='email'/>
+          <label for="email" class="form-label">Электронная почта</label>
+        </div>
+        <div
+          class="form-group"
+          [ngStyle]="{
+            'border-color':
+              signUpForm.get('password')?.invalid &&
+              (signUpForm.get('password')?.dirty ||
+                signUpForm.get('password')?.touched)
+                ? 'red'
+                : ''
+          }"
+        >
+          <input type="password" class="form-input" id="password" required formControlName='password' />
+          <label for="password" class="form-label">Пароль</label>
+          <div class="hide"></div>
+        </div>
+        <div
+          class="form-agree"
+          [ngStyle]="{
+            'color':
+              signUpForm.get('agree')?.invalid &&
+              (signUpForm.get('agree')?.dirty ||
+                signUpForm.get('agree')?.touched)
+                ? 'red'
+                : ''
+          }"
+        >
+          <input type="checkbox" id="agree" required formControlName='agree'/>
+          <label for="agree">
+            Я ознакомлен <a routerLink="/">c правилами сайта</a>
+          </label>
+        </div>
+      </div>
+      <button class="btn" id="process" [disabled]='signUpForm.invalid' (click)="signUp()">Перейти к выбору теста</button>
+      <div class="form-link">
+        Уже зарегистрированы? <a routerLink="/login">Войти</a>
+      </div>
+    </div>
+    <div class="form-image">
+      <img src="/assets/images/form-image.png" alt="Картинка формы" />
+    </div>
+  </div>
+</section>

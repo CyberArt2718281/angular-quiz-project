@@ -1,0 +1,41 @@
+<div class="test" *ngIf="test">
+  <div class="container test-container">
+    <div class="test-pre-title" id="pre-title">
+      {{ test.name }}
+    </div>
+    <div class="test-progress-bar" id="progress-bar">
+      <div class="test-progress-bar-item active" *ngFor="let question of test.questions; let i = index;" [class.active]="currentQuestionIndex === (i + 1)" [class.complete]="currentQuestionIndex > (i+1)">
+        <div class="test-progress-bar-item-circle"></div>
+        <div class="test-progress-bar-item-text">Вопрос {{i + 1}}</div>
+      </div>
+    </div>
+    <div class="test-question">
+      <div class="test-question-title" id="title">
+        <span>Вопрос {{ currentQuestionIndex }}: </span>{{ activeQuestion.question }}
+      </div>
+      <div class="test-question-options" id="options">
+        <div class="test-question-option" *ngFor="let answer of activeQuestion.answers">
+          <input class="option-answer" id="answer-{{answer.id}}"  type="radio" name="answer" [value]="answer.id" [(ngModel)]="chosenAnswerId">
+          <label for="answer-{{answer.id}}">{{answer.answer}}</label>
+        </div>
+      </div>
+    </div>
+    <div class="test-actions">
+      <div class="test-previous-action">
+        <button class="btn btn-transparent" [disabled]="currentQuestionIndex === 1" id="previous" (click)="move(actionTestType.prev)">Назад</button>
+      </div>
+      <div class="test-time">
+        <div class="test-time-text">Осталось времени:</div>
+        <div class="test-time-clock" id="timer">{{ timerSeconds }}</div>
+      </div>
+      <div class="test-next-action">
+        <button class="btn btn-transparent" (click)="move(actionTestType.next)" [disabled]="!chosenAnswerId && currentQuestionIndex !== 1 && currentQuestionIndex !== test.questions.length " id="next">{{ currentQuestionIndex === test.questions.length ? "Завершить" : "Дальше"}}</button>
+      </div>
+    </div>
+    <div class="pass-question">
+      <a href="javascript:void(0)" id="pass" (click)="move(actionTestType.pass)" *ngIf="currentQuestionIndex !== test.questions.length" [class.disabled]="chosenAnswerId">Пропустить вопрос
+        <img src="/assets/images/icon.svg" alt="arrow">
+      </a>
+    </div>
+  </div>
+</div>
